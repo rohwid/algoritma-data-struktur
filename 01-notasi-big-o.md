@@ -135,56 +135,87 @@ print("Isi loker nomor 2:", ambil_loker(loker, 2))
 Implementasi berikut menerapkan pencarian pada daftar nama yang **sudah terurut** sesuai abjad. Pada setiap iterasi, program memeriksa elemen di posisi tengah dan membuang setengah bagian daftar yang tidak relevan hingga target ditemukan.
 
 ```python
-def cari_kartu_terurut(kartu_terurut, target):
+def cari_nama_terurut(nama_terurut, target):
     kiri = 0
-    kanan = len(kartu_terurut) - 1
+    kanan = len(nama_terurut) - 1
 
     while kiri <= kanan:
         tengah = (kiri + kanan) // 2
-        if kartu_terurut[tengah] == target:
+        if nama_terurut[tengah] == target:
             return tengah  # Ditemukan
-        elif kartu_terurut[tengah] < target:
+        elif nama_terurut[tengah] < target:
             kiri = tengah + 1  # Buang setengah bagian kiri
         else:
             kanan = tengah - 1  # Buang setengah bagian kanan
 
     return -1  # Tidak ditemukan
 
-kartu_urut = ["Ani", "Budi", "Joko", "Maya", "Siti"]
-print("Posisi 'Joko' (urut):", cari_kartu_terurut(kartu_urut, "Joko"))
+nama_urut = ["Ani", "Budi", "Joko", "Maya", "Rina", "Siti", "Tono"]
+print("Posisi 'Joko' (urut):", cari_nama_terurut(nama_urut, "Joko"))
 ```
 
 ### 5.3. Contoh $O(n)$: Linear
 
-Implementasi berikut menggambarkan pencarian nama pada tumpukan kartu yang masih acak. Program memeriksa elemen satu per satu dari awal daftar hingga target ditemukan atau seluruh daftar selesai diperiksa.
+Implementasi berikut menggambarkan pencarian nama yang masih acak. Program memeriksa elemen satu per satu dari awal daftar hingga target ditemukan atau seluruh daftar selesai diperiksa.
 
 ```python
-def cari_kartu_acak(kartu_acak, target):
-    for indeks, nama in enumerate(kartu_acak):
+def cari_nama_acak(nama_acak, target):
+    for indeks, nama in enumerate(nama_acak):
         if nama == target:
             return indeks
     return -1
 
-kartu_acak = ["Budi", "Ani", "Joko", "Siti", "Maya"]
-print("Posisi 'Joko' (acak):", cari_kartu_acak(kartu_acak, "Joko"))
+nama_acak = ["Budi", "Ani", "Joko", "Siti", "Maya"]
+print("Posisi 'Joko' (acak):", cari_nama_acak(nama_acak, "Joko"))
 ```
 
 ### 5.4. Contoh $O(n^2)$: Kuadratik
 
-Implementasi berikut membandingkan setiap kartu di tangan kiri dengan seluruh kartu di tangan kanan menggunakan perulangan bersarang (*nested loop*), sehingga total perbandingannya merupakan hasil kali jumlah elemen dari kedua daftar.
+Implementasi berikut membandingkan setiap nama dalam kartu di tangan kiri dengan seluruh nama dalam kartu di tangan kanan menggunakan perulangan bersarang (*nested loop*), sehingga total perbandingannya merupakan hasil kali jumlah elemen dari kedua daftar.
 
 ```python
-def cari_kartu_sama(kartu_kiri, kartu_kanan):
-    kartu_cocok = []
-    for k_kiri in kartu_kiri:
-        for k_kanan in kartu_kanan:
-            if k_kiri == k_kanan:
-                kartu_cocok.append(k_kiri)
-    return kartu_cocok
+def cari_nama_sama(nama_kiri, nama_kanan):
+    nama_cocok = []
+    for n_kiri in nama_kiri:
+        for n_kanan in nama_kanan:
+            if n_kiri == n_kanan:
+                nama_cocok.append(n_kiri)
+    return nama_cocok
 
-tangan_kiri = ["Andi", "Budi", "Cici"]
-tangan_kanan = ["Doni", "Budi", "Eka"]
-print("Kartu yang sama:", cari_kartu_sama(tangan_kiri, tangan_kanan))
+tangan_kiri = ["Andi", "Cici", "Fajar", "Gita", "Joko", "Budi", "Maya"]
+tangan_kanan = ["Doni", "Eka", "Hadi", "Rina", "Siti", "Budi", "Maya"]
+print("Nama yang sama:", cari_nama_sama(tangan_kiri, tangan_kanan))
+```
+
+Sebagai perbandingan optimasi, pencarian bagian dalam (*inner loop*) yang sebelumnya berpola $O(n)$ dapat diganti dengan *binary search* berpola **$O(\log n)$** seperti pada bagian 5.2, dengan syarat daftar `nama_kanan` diurutkan terlebih dahulu. Dengan mengganti pencarian linear di dalam perulangan menjadi $O(\log n)$, kompleksitas keseluruhan turun drastis dari $O(n^2)$ menjadi **$O(n \log n)$**, sehingga pada skala data besar jumlah tahapannya jauh lebih efisien.
+
+```python
+def cari_nama_terurut(nama_terurut, target):
+    kiri = 0
+    kanan = len(nama_terurut) - 1
+
+    while kiri <= kanan:
+        tengah = (kiri + kanan) // 2
+        if nama_terurut[tengah] == target:
+            return tengah
+        elif nama_terurut[tengah] < target:
+            kiri = tengah + 1
+        else:
+            kanan = tengah - 1
+
+    return -1
+
+def cari_nama_sama(nama_kiri, nama_kanan):
+    nama_kanan_urut = sorted(nama_kanan)  # Syarat binary search: data harus terurut
+    nama_cocok = []
+    for nama in nama_kiri:
+        if cari_nama_terurut(nama_kanan_urut, nama) != -1:
+            nama_cocok.append(nama)
+    return nama_cocok
+
+tangan_kiri = ["Andi", "Cici", "Fajar", "Gita", "Joko", "Budi", "Maya"]
+tangan_kanan = ["Doni", "Eka", "Hadi", "Rina", "Siti", "Budi", "Maya"]
+print("Nama yang sama:", cari_nama_sama(tangan_kiri, tangan_kanan))
 ```
 
 Dengan mengenali pola implementasi masing-masing kompleksitas di atas, pengembang dapat menerapkan prinsip Big-O secara langsung saat merancang solusi kode maupun saat menghadapi evaluasi teknis.
