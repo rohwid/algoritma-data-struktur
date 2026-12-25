@@ -1,6 +1,6 @@
 # 7. Efficient Sorting
 
-Algoritma pengurutan dasar seperti Bubble Sort, Selection Sort, dan Insertion Sort relatif mudah dipahami dan bekerja dengan baik ketika jumlah data masih kecil, misalnya hanya lima angka. Namun, ketika volume data membengkak hingga mencapai satu juta angka, pendekatan sederhana tersebut menjadi sangat lambat. Dokumen ini membahas konsep pengurutan yang lebih efisien berdasarkan materi pembelajaran *07_efficient_sorting.mp4*, mencakup strategi pemecahan data pada **Merge Sort** dan **Quick Sort**, alasan munculnya kompleksitas $O(n \log n)$, perbandingan performa serta *trade-off* antar algoritma, hingga ilustrasi implementasi programnya secara terpisah dalam bahasa Python.
+Algoritma pengurutan dasar seperti Bubble Sort, Selection Sort, dan Insertion Sort relatif mudah dipahami dan bekerja dengan baik ketika jumlah data masih kecil, misalnya hanya lima angka. Namun, ketika volume data membengkak hingga mencapai satu juta angka, pendekatan sederhana tersebut menjadi sangat lambat. Dokumen ini membahas konsep pengurutan yang lebih efisien, mencakup strategi pemecahan data pada **Merge Sort** dan **Quick Sort**, alasan munculnya kompleksitas $O(n \log n)$, perbandingan performa serta *trade-off* antar algoritma, hingga ilustrasi implementasi programnya secara terpisah dalam bahasa Python.
 
 ---
 
@@ -8,7 +8,7 @@ Algoritma pengurutan dasar seperti Bubble Sort, Selection Sort, dan Insertion So
 
 Pada materi pengurutan dasar sebelumnya, Bubble Sort, Selection Sort, dan Insertion Sort memiliki kompleksitas $O(n^2)$. Kompleksitas ini memadai untuk skala kecil, tetapi ketika jumlah data yang harus diurutkan mencapai satu juta angka, jumlah tahapan pemrosesannya melonjak drastis sehingga waktu eksekusinya menjadi sangat lama.
 
-Untuk mengatasi hambatan tersebut, diperlukan pendekatan pengurutan yang lebih efisien dengan ide dasar yang sederhana: **membagi data menjadi bagian-bagian kecil**, lalu memproses bagian-bagian tersebut hingga seluruh data berada dalam kondisi terurut. Materi sumber memfokuskan pembahasan pada dua algoritma utama yang menerapkan pendekatan pembagian data ini, yaitu **Merge Sort** dan **Quick Sort**.
+Untuk mengatasi hambatan tersebut, diperlukan pendekatan pengurutan yang lebih efisien dengan ide dasar yang sederhana: **membagi data menjadi bagian-bagian kecil**, lalu memproses bagian-bagian tersebut hingga seluruh data berada dalam kondisi terurut. Pembahasan ini berfokus pada dua algoritma utama yang menerapkan pendekatan pembagian data tersebut, yaitu **Merge Sort** dan **Quick Sort**.
 
 > **Inti Pendekatan Efisien:** Daripada memproses seluruh data besar sekaligus dalam pola kuadratik, data dipecah menjadi bagian-bagian lebih kecil agar proses pengurutannya jauh lebih cepat.
 
@@ -18,7 +18,7 @@ Dari gagasan pemecahan data inilah muncul dua mekanisme berbeda dalam menyusun k
 
 ## 2. Merge Sort: Membagi Hingga Satu Elemen dan Menggabungkan Secara Terurut
 
-**Merge Sort** bekerja dalam dua fase utama: memecah data hingga ke ukuran terkecil, lalu menggabungkannya kembali dalam keadaan terurut. Materi sumber mencontohkan cara kerja algoritma ini menggunakan deretan lima angka acak: `5, 2, 4, 1, 3`.
+**Merge Sort** bekerja dalam dua fase utama: memecah data hingga ke ukuran terkecil, lalu menggabungkannya kembali dalam keadaan terurut. Sebagai contoh, cara kerja algoritma ini dapat diamati menggunakan deretan lima angka acak: `5, 2, 4, 1, 3`.
 
 ### 2.1. Fase Pemecahan (*Divide*)
 
@@ -28,7 +28,7 @@ Alasan pemecahan harus berhenti tepat pada satu angka sangat mendasar: **satu an
 
 ### 2.2. Fase Penggabungan (*Merge*) dan Cara Pemindahan Data
 
-Setelah seluruh angka terpisah, bagian-bagian tersebut digabungkan kembali secara berurutan dengan membandingkan nilainya. Mengikuti contoh pada materi sumber, alur penggabungannya berjalan sebagai berikut:
+Setelah seluruh angka terpisah, bagian-bagian tersebut digabungkan kembali secara berurutan dengan membandingkan nilainya. Mengikuti contoh sebelumnya, alur penggabungannya berjalan sebagai berikut:
 
 1. Angka `5` dan `2` dibandingkan lalu digabungkan secara berurutan menjadi `[2, 5]`.
 2. Angka `1` dan `3` dibandingkan lalu digabungkan menjadi `[1, 3]`.
@@ -45,7 +45,7 @@ Berbeda dengan Merge Sort yang membagi data berdasarkan posisi tengah lalu mengg
 
 **Quick Sort** mengurutkan data dengan cara menentukan satu angka sebagai **pivot** atau patokan, lalu memisahkan elemen lainnya ke sisi kiri dan kanan berdasarkan perbandingannya terhadap pivot tersebut.
 
-Menggunakan contoh data yang sama (`5, 2, 4, 1, 3`), materi sumber mendemonstrasikan langkah kerja Quick Sort sebagai berikut:
+Menggunakan contoh data yang sama (`5, 2, 4, 1, 3`), langkah kerja Quick Sort berjalan sebagai berikut:
 
 1. **Menentukan Pivot**: Angka `3` dipilih sebagai pivot (patokan).
 2. **Mempartisi ke Kiri dan Kanan**: Angka yang lebih kecil dari pivot ditempatkan di sebelah kiri, sedangkan angka yang lebih besar ditempatkan di sebelah kanan. Dengan patokan `3`, angka `2` dan `1` berada di sebelah kiri, sementara angka `5` dan `4` berada di sebelah kanan.
@@ -76,7 +76,7 @@ Selisih antara sekitar 1 triliun tahapan dan sekitar 20 juta tahapan menunjukkan
 
 ## 5. Perbandingan Trade-Off: Sorting Sederhana, Merge Sort, dan Quick Sort
 
-Tidak ada satu algoritma yang sempurna untuk segala situasi. Materi sumber merangkum kelebihan dan keterbatasan masing-masing kelompok algoritma agar pengembang dapat memilih pendekatan yang paling sesuai dengan kebutuhan data dan memori.
+Tidak ada satu algoritma yang sempurna untuk segala situasi. Tabel berikut merangkum kelebihan dan keterbatasan masing-masing kelompok algoritma agar pengembang dapat memilih pendekatan yang paling sesuai dengan kebutuhan data dan memori.
 
 | Algoritma | Kompleksitas Rata-Rata | Kelebihan Utama | Keterbatasan / Risiko |
 | :--- | :--- | :--- | :--- |
@@ -152,7 +152,7 @@ graph TD
 
 ## 7. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan cara kerja **Merge Sort** dan **Quick Sort** menggunakan contoh data `5, 2, 4, 1, 3` dari materi sumber. Masing-masing algoritma dipisahkan ke dalam subbagian tersendiri agar mekanisme pemecahan-penggabungan dan partisi pivot dapat diamati secara jelas.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan cara kerja **Merge Sort** dan **Quick Sort** menggunakan contoh data `5, 2, 4, 1, 3`. Masing-masing algoritma dipisahkan ke dalam subbagian tersendiri agar mekanisme pemecahan-penggabungan dan partisi pivot dapat diamati secara jelas.
 
 ### 7.1. Contoh Merge Sort
 

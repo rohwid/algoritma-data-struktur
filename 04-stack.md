@@ -1,6 +1,6 @@
 # 4. Stack
 
-Setiap kali pengguna menekan tombol `Ctrl + Z` untuk membatalkan ketikan atau mengeklik tombol *Back* di *browser*, sistem selalu mengembalikan aksi atau halaman yang paling terakhir dilakukan, bukan yang paling pertama. Perilaku tersebut bekerja berkat sebuah struktur data fundamental bernama **Stack**. Dokumen ini menguraikan konsep Stack berdasarkan materi pembelajaran *04_stack.mp4*, mencakup prinsip kerja *Last In, First Out* (LIFO), empat operasi dasar beserta kompleksitas Big-O masing-masing, batasan strukturalnya, contoh penerapan di dunia nyata, fondasi pembangunannya menggunakan *Array* maupun *Linked List*, serta ilustrasi program terpisah dalam bahasa Python.
+Setiap kali pengguna menekan tombol `Ctrl + Z` untuk membatalkan ketikan atau mengeklik tombol *Back* di *browser*, sistem selalu mengembalikan aksi atau halaman yang paling terakhir dilakukan, bukan yang paling pertama. Perilaku tersebut bekerja berkat sebuah struktur data fundamental bernama **Stack**. Dokumen ini menguraikan konsep Stack, mencakup prinsip kerja *Last In, First Out* (LIFO), empat operasi dasar beserta kompleksitas Big-O masing-masing, batasan strukturalnya, contoh penerapan di dunia nyata, fondasi pembangunannya menggunakan *Array* maupun *Linked List*, serta ilustrasi program terpisah dalam bahasa Python.
 
 ---
 
@@ -18,7 +18,7 @@ Untuk menjalankan prinsip LIFO tersebut secara terstruktur, Stack menyediakan se
 
 ## 2. Operasi Utama dan Pelengkap pada Stack
 
-Untuk mengelola data di dalam tumpukan secara aman dan terprediksi, materi sumber membagi operasi Stack menjadi dua kelompok: dua aksi utama untuk memodifikasi isi tumpukan dan dua aksi pelengkap untuk memeriksa kondisi tumpukan tanpa mengubah urutannya.
+Untuk mengelola data di dalam tumpukan secara aman dan terprediksi, operasi Stack dibagi menjadi dua kelompok: dua aksi utama untuk memodifikasi isi tumpukan dan dua aksi pelengkap untuk memeriksa kondisi tumpukan tanpa mengubah urutannya.
 
 ### 2.1. Dua Aksi Utama: `push` dan `pop`
 
@@ -65,7 +65,7 @@ Dalam pengembangan perangkat lunak sehari-hari, prinsip kerja Stack hadir pada f
 
 ### 4.1. Contoh Penggunaan di Dunia Nyata
 
-Dua fitur yang dijelaskan pada materi sumber memperlihatkan bagaimana perilaku LIFO bekerja secara langsung di balik antarmuka aplikasi:
+Dua fitur berikut memperlihatkan bagaimana perilaku LIFO bekerja secara langsung di balik antarmuka aplikasi:
 
 1. **Fitur *Undo* (`Ctrl + Z`)**: Saat pengguna mengetik atau menghapus teks, setiap aksi yang dilakukan akan ditumpuk secara berurutan. Ketika pengguna menekan `Ctrl + Z`, aksi yang berada di posisi paling atas (yakni aksi yang paling terakhir dilakukan) akan langsung dibatalkan terlebih dahulu.
 2. **Tombol *Back* di *Browser***: Setiap halaman web yang dikunjungi akan ditumpuk ke dalam riwayat navigasi. Saat pengguna menekan tombol *Back*, halaman teratas dikeluarkan sehingga pengguna kembali ke halaman yang dikunjungi tepat sebelumnya.
@@ -116,11 +116,11 @@ graph TD
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan konsep Stack yang dibahas pada materi sumber. Kode program dipisahkan berdasarkan jenis operasi serta cara implementasinya agar mekanisme masing-masing dapat diamati secara mandiri.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan konsep Stack yang telah dibahas. Kode program dipisahkan berdasarkan jenis operasi serta cara implementasinya agar mekanisme masing-masing dapat diamati secara mandiri.
 
 ### 6.1. Contoh Operasi Utama (`push` dan `pop`)
 
-Ilustrasi berikut mempraktikkan skenario tumpukan piring `A`, `B`, dan `C` dari materi sumber. Terlihat bahwa urutan data yang keluar saat `pop` berbalik arah dengan urutan saat dimasukkan melalui `push`.
+Ilustrasi berikut mempraktikkan skenario tumpukan piring `A`, `B`, dan `C`. Terlihat bahwa urutan data yang keluar saat `pop` berbalik arah dengan urutan saat dimasukkan melalui `push`.
 
 ```python
 tumpukan_piring = []
@@ -166,7 +166,7 @@ else:
 
 ### 6.3. Contoh Implementasi Stack Berbasis Array
 
-Sesuai konsep pembangunan Stack dari Array pada materi sumber, operasi `push` menambah data di bagian ujung daftar dan `pop` menghapus data dari bagian ujung daftar sehingga keduanya berjalan konstan.
+Sesuai konsep pembangunan Stack menggunakan Array, operasi `push` menambah data di bagian ujung daftar dan `pop` menghapus data dari bagian ujung daftar sehingga keduanya berjalan konstan.
 
 ```python
 class StackArray:
@@ -201,7 +201,7 @@ print("Kembali ke halaman:", browser_history.peek())
 
 ### 6.4. Contoh Implementasi Stack Berbasis Linked List
 
-Sesuai konsep pembangunan Stack dari Linked List pada materi sumber, operasi `push` menyisipkan data baru di posisi paling depan (*head*) dan `pop` menghapus data dari posisi paling depan (*head*) agar tetap memiliki kompleksitas $O(1)$.
+Sesuai konsep pembangunan Stack menggunakan Linked List, operasi `push` menyisipkan data baru di posisi paling depan (*head*) dan `pop` menghapus data dari posisi paling depan (*head*) agar tetap memiliki kompleksitas $O(1)$.
 
 ```python
 class Node:

@@ -1,12 +1,12 @@
 # 8. Searching Algorithm
 
-Mencari informasi spesifik di dalam sekumpulan data adalah aktivitas yang sangat sering dilakukan, baik dalam kehidupan sehari-hari maupun dalam pemrograman, mulai dari mencari kontak di ponsel, mencari kata di dalam kamus, hingga melakukan pencarian di laptop. Dokumen ini menguraikan konsep **algoritma pencarian (*searching algorithm*)** berdasarkan materi pembelajaran *08_searching_algorithm.mp4*, membahas dua pendekatan fundamental dari yang paling sederhana hingga yang paling efisien, yaitu **Linear Search** dan **Binary Search**, lengkap dengan cara kerja, analisis kompleksitas Big-O, panduan pemilihannya, serta contoh implementasi terpisah dalam bahasa pemrograman Python.
+Mencari informasi spesifik di dalam sekumpulan data adalah aktivitas yang sangat sering dilakukan, baik dalam kehidupan sehari-hari maupun dalam pemrograman, mulai dari mencari kontak di ponsel, mencari kata di dalam kamus, hingga melakukan pencarian di laptop. Dokumen ini menguraikan konsep **algoritma pencarian (*searching algorithm*)**, membahas dua pendekatan fundamental dari yang paling sederhana hingga yang paling efisien, yaitu **Linear Search** dan **Binary Search**, lengkap dengan cara kerja, analisis kompleksitas Big-O, panduan pemilihannya, serta contoh implementasi terpisah dalam bahasa pemrograman Python.
 
 ---
 
 ## 1. Mengapa Pencarian Data Membutuhkan Strategi yang Tepat
 
-Meskipun tampak sederhana pada kumpulan data kecil, cara sebuah program mencari data akan sangat menentukan performanya ketika ukuran data bertambah besar. Materi sumber menekankan bahwa tidak semua metode pencarian bekerja dengan cara yang sama, dan perbedaan pendekatan tersebut berkaitan langsung dengan efisiensi tahapan yang dijelaskan dalam konsep Big-O.
+Meskipun tampak sederhana pada kumpulan data kecil, cara sebuah program mencari data akan sangat menentukan performanya ketika ukuran data bertambah besar. Perlu dipahami bahwa tidak semua metode pencarian bekerja dengan cara yang sama, dan perbedaan pendekatan tersebut berkaitan langsung dengan efisiensi tahapan yang dijelaskan dalam konsep Big-O.
 
 Secara garis besar, terdapat dua strategi pencarian utama yang dibahas:
 
@@ -23,7 +23,7 @@ Memahami mekanisme kerja masing-masing metode akan memperjelas mengapa penguruta
 
 ### 2.1. Mekanisme dan Penelusuran Contoh Kasus
 
-Untuk memahami alur kerjanya, materi sumber menggunakan contoh deretan angka acak `5, 2, 4, 1, 3` dengan target pencarian angka **`3`**:
+Untuk memahami alur kerjanya, kita dapat menggunakan contoh deretan angka acak `5, 2, 4, 1, 3` dengan target pencarian angka **`3`**:
 
 1. **Langkah 1**: Periksa elemen pertama yaitu `5`, bukan angka yang dicari, lanjut ke elemen berikutnya.
 2. **Langkah 2**: Periksa elemen kedua yaitu `2`, masih bukan, lanjut lagi.
@@ -47,7 +47,7 @@ Berbeda dengan Linear Search yang menelusuri data dari awal, **Binary Search** m
 
 ### 3.1. Mekanisme dan Penelusuran Contoh Kasus
 
-Menggunakan angka yang sama dari contoh sebelumnya setelah diurutkan (*sorting*), yaitu `1, 2, 3, 4, 5`, materi sumber mendemonstrasikan pencarian target angka **`5`**:
+Menggunakan angka yang sama dari contoh sebelumnya setelah diurutkan (*sorting*), yaitu `1, 2, 3, 4, 5`, berikut langkah pencarian target angka **`5`**:
 
 1. **Langkah 1**: Cari angka tengah dari daftar `[1, 2, 3, 4, 5]`, yaitu **`3`**. Bandingkan dengan target (`5`). Karena `3` lebih kecil daripada `5`, target pasti berada di bagian sebelah kanan. Seluruh bagian sebelah kiri termasuk angka `3` langsung dibuang.
 2. **Langkah 2**: Sisa data sekarang adalah `[4, 5]`. Ulangi cara yang sama dengan mengambil nilai tengahnya, yaitu **`4`**. Bandingkan kembali dengan target (`5`): karena `4` masih lebih kecil daripada `5`, fokus pencarian diarahkan ke sebelah kanan.
@@ -67,7 +67,7 @@ Perbedaan mekanisme dan syarat keterurutan antara kedua metode ini menjadi dasar
 
 ## 4. Perbandingan Linear Search vs. Binary Search dan Panduan Pemilihan
 
-Pemilihan antara Linear Search dan Binary Search bergantung pada kondisi data yang tersedia serta skala volumenya. Tabel berikut merangkum perbedaan karakteristik kedua algoritma berdasarkan materi sumber.
+Pemilihan antara Linear Search dan Binary Search bergantung pada kondisi data yang tersedia serta skala volumenya. Tabel berikut merangkum perbedaan karakteristik kedua algoritma tersebut.
 
 | Aspek Perbandingan | Linear Search | Binary Search |
 | :--- | :--- | :--- |
@@ -118,7 +118,7 @@ graph TD
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan kedua algoritma pencarian yang dibahas pada materi sumber. Setiap contoh dipisahkan berdasarkan jenis algoritmanya dan menggunakan skenario data yang sama dengan video sumber agar alur kerjanya mudah diikuti.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan kedua algoritma pencarian yang telah dibahas. Setiap contoh dipisahkan berdasarkan jenis algoritmanya dan menggunakan skenario data yang sama dengan contoh sebelumnya agar alur kerjanya mudah diikuti.
 
 ### 6.1. Contoh Linear Search
 
@@ -132,7 +132,7 @@ def linear_search(data, target):
     return -1  # Target tidak ditemukan
 
 
-# Contoh penggunaan sesuai kasus pada materi sumber
+# Contoh penggunaan
 angka_acak = [5, 2, 4, 1, 3]
 target = 3
 
@@ -161,7 +161,7 @@ def binary_search(data_terurut, target):
     return -1  # Target tidak ditemukan
 
 
-# Contoh penggunaan sesuai kasus pada materi sumber
+# Contoh penggunaan
 angka_urut = [1, 2, 3, 4, 5]
 target = 5
 

@@ -1,6 +1,6 @@
 # 6. Sorting Sederhana
 
-Saat berbelanja di platform daring (*online*), fitur untuk mengurutkan produk dari harga terendah hingga harga tertinggi mampu menyusun ribuan daftar barang hanya dalam satu klik. Proses penyusunan urutan seperti ini disebut **sorting** atau pengurutan data. Dokumen ini menguraikan konsep dasar *sorting* berdasarkan materi *06_sorting_sederhana.mp4*, mencakup urgensi pengurutan data, mekanisme kerja tiga algoritma *sorting* dasar (**Bubble Sort**, **Selection Sort**, dan **Insertion Sort**), analisis kompleksitas serta perbandingan jumlah operasinya, hingga contoh implementasi terpisah dalam bahasa pemrograman Python.
+Saat berbelanja di platform daring (*online*), fitur untuk mengurutkan produk dari harga terendah hingga harga tertinggi mampu menyusun ribuan daftar barang hanya dalam satu klik. Proses penyusunan urutan seperti ini disebut **sorting** atau pengurutan data. Dokumen ini menguraikan konsep dasar *sorting*, mencakup urgensi pengurutan data, mekanisme kerja tiga algoritma *sorting* dasar (**Bubble Sort**, **Selection Sort**, dan **Insertion Sort**), analisis kompleksitas serta perbandingan jumlah operasinya, hingga contoh implementasi terpisah dalam bahasa pemrograman Python.
 
 ---
 
@@ -8,7 +8,7 @@ Saat berbelanja di platform daring (*online*), fitur untuk mengurutkan produk da
 
 Secara sederhana, *sorting* adalah proses menyusun sekumpulan data acak ke dalam urutan tertentu, misalnya dari nilai terkecil hingga nilai terbesar. Sebagai gambaran, apabila kita memiliki deretan angka `5, 2, 4, 1, 3` dan mengurutkannya dari yang terkecil, hasil akhirnya akan menjadi `1, 2, 3, 4, 5`.
 
-Pengurutan data bukan sekadar persoalan kerapian visual, melainkan fondasi penting agar sistem dapat memproses informasi secara efisien. Materi sumber menekankan dua alasan utama mengapa data perlu diurutkan, di samping satu catatan praktis bagi pengembang:
+Pengurutan data bukan sekadar persoalan kerapian visual, melainkan fondasi penting agar sistem dapat memproses informasi secara efisien. Terdapat dua alasan utama mengapa data perlu diurutkan, di samping satu catatan praktis bagi pengembang:
 
 * **Kemudahan Pembacaan**: Data yang sudah tersusun rapi jauh lebih mudah dipahami dan dievaluasi oleh pengguna maupun sistem dibandingkan data yang masih acak.
 * **Prasyarat Algoritma Pencarian Cepat**: Data yang telah terurut memungkinkan pencarian dilakukan jauh lebih cepat menggunakan algoritma tertentu, salah satunya *binary search*, yang mensyaratkan kondisi data sudah harus berurutan sebelum pencarian dimulai.
@@ -50,7 +50,7 @@ Jika diamati secara struktural, Bubble Sort, Selection Sort, dan Insertion Sort 
 
 > **Dampak Skala $O(n^2)$:** Apabila jumlah data bertambah **10 kali lipat**, jumlah tahapan pemrosesannya dapat meningkat hingga sekitar **100 kali lipat**. Pada data yang sedikit perbedaan ini mungkin tidak terasa, namun ketika jumlah datanya sudah besar, waktu eksekusinya akan menjadi sangat lama.
 
-Meskipun ketiganya sama-sama berada pada kelas kompleksitas $O(n^2)$ dalam kondisi terburuk, jumlah operasi spesifik yang terjadi saat mengurutkan data `5, 2, 4, 1, 3` menunjukkan karakteristik yang berbeda. Tabel berikut merangkum perbandingan estimasi operasi dari materi sumber:
+Meskipun ketiganya sama-sama berada pada kelas kompleksitas $O(n^2)$ dalam kondisi terburuk, jumlah operasi spesifik yang terjadi saat mengurutkan data `5, 2, 4, 1, 3` menunjukkan karakteristik yang berbeda. Tabel berikut merangkum perbandingan estimasi operasi ketiganya:
 
 | Algoritma | Pendekatan Utama | Perkiraan Jumlah Perbandingan (`5, 2, 4, 1, 3`) | Jumlah Tukar / Geser (`5, 2, 4, 1, 3`) | Kompleksitas Kondisi Terburuk |
 | :--- | :--- | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Meskipun ketiganya sama-sama berada pada kelas kompleksitas $O(n^2)$ dalam kondi
 | **Selection Sort** | Cari nilai terkecil lalu tukar ke depan | Sekitar 9–10 kali | Sekitar 3 kali tukar | $O(n^2)$ |
 | **Insertion Sort** | Ambil elemen lalu sisipkan ke posisi tepat | Sekitar 9–10 kali | 7 kali geser | $O(n^2)$ |
 
-Dari perbandingan tersebut, tampak bahwa Selection Sort melakukan jumlah pertukaran yang paling sedikit (sekitar 3 kali tukar) dibandingkan Bubble Sort (sekitar 7 kali tukar) pada contoh yang sama. Sementara itu, materi sumber memberikan catatan khusus bahwa **Insertion Sort** dapat berjalan lebih cepat apabila kondisi data awalnya sudah **hampir urut**. Meskipun demikian, untuk kebutuhan pengurutan data berjumlah besar, ketiga algoritma dasar ini kurang efisien dan memerlukan pendekatan algoritma *sorting* yang lebih efisien yang dibahas pada materi berikutnya.
+Dari perbandingan tersebut, tampak bahwa Selection Sort melakukan jumlah pertukaran yang paling sedikit (sekitar 3 kali tukar) dibandingkan Bubble Sort (sekitar 7 kali tukar) pada contoh yang sama. Sementara itu, perlu dicatat secara khusus bahwa **Insertion Sort** dapat berjalan lebih cepat apabila kondisi data awalnya sudah **hampir urut**. Meskipun demikian, untuk kebutuhan pengurutan data berjumlah besar, ketiga algoritma dasar ini kurang efisien dan memerlukan pendekatan algoritma *sorting* yang lebih efisien yang dibahas pada materi berikutnya.
 
 ---
 
@@ -99,7 +99,7 @@ graph TD
 
 ## 5. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan cara kerja Bubble Sort, Selection Sort, dan Insertion Sort secara terpisah menggunakan contoh data `[5, 2, 4, 1, 3]` dari materi sumber.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan cara kerja Bubble Sort, Selection Sort, dan Insertion Sort secara terpisah menggunakan contoh data `[5, 2, 4, 1, 3]`.
 
 ### 5.1. Contoh Program Bubble Sort
 

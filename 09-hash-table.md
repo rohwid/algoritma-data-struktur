@@ -1,6 +1,6 @@
 # 9. Hash Table
 
-Pada pembahasan algoritma pencarian sebelumnya, Binary Search sudah mampu memangkas waktu pencarian hingga $O(\log n)$. Namun, masih ada cara yang jauh lebih cepat, yakni mencari data hanya dalam **satu langkah** tanpa peduli seberapa banyak jumlah datanya. Struktur data yang memungkinkan kecepatan tersebut adalah **Hash Table**. Dokumen ini mengulas cara kerja Hash Table berdasarkan materi *09_hash_table.mp4*, mulai dari peran *hash function*, penanganan *collision* dengan *chaining*, analisis kompleksitas serta keterbatasannya, perbandingannya dengan metode pencarian lain, hingga ilustrasi implementasi program Python yang dipisahkan per mekanisme.
+Pada pembahasan algoritma pencarian sebelumnya, Binary Search sudah mampu memangkas waktu pencarian hingga $O(\log n)$. Namun, masih ada cara yang jauh lebih cepat, yakni mencari data hanya dalam **satu langkah** tanpa peduli seberapa banyak jumlah datanya. Struktur data yang memungkinkan kecepatan tersebut adalah **Hash Table**. Dokumen ini mengulas cara kerja Hash Table, mulai dari peran *hash function*, penanganan *collision* dengan *chaining*, analisis kompleksitas serta keterbatasannya, perbandingannya dengan metode pencarian lain, hingga ilustrasi implementasi program Python yang dipisahkan per mekanisme.
 
 ---
 
@@ -59,7 +59,7 @@ Memahami kelebihan dan keterbatasan ini membantu kita menempatkan Hash Table sec
 
 ## 4. Perbandingan Linear Search, Binary Search, dan Hash Table
 
-Ketiga pendekatan pencarian data yang telah dipelajari memiliki karakteristik, syarat, dan *trade-off* masing-masing. Tabel berikut merangkum perbandingan antara Linear Search, Binary Search, dan Hash Table sesuai materi sumber:
+Ketiga pendekatan pencarian data yang telah dipelajari memiliki karakteristik, syarat, dan *trade-off* masing-masing. Tabel berikut merangkum perbandingan antara Linear Search, Binary Search, dan Hash Table:
 
 | Metode Pencarian | Kompleksitas Rata-Rata | Syarat Data | Kelebihan Utama | Keterbatasan Utama |
 | :--- | :--- | :--- | :--- | :--- |
@@ -112,7 +112,7 @@ graph LR
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan konsep Hash Table dari materi sumber. Setiap contoh dipisahkan berdasarkan jenis mekanismenya agar cara kerja *hash function*, penanganan *collision* dengan *chaining*, serta penggunaan *dictionary* bawaan Python dapat diamati secara mandiri.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan konsep Hash Table yang telah dibahas. Setiap contoh dipisahkan berdasarkan jenis mekanismenya agar cara kerja *hash function*, penanganan *collision* dengan *chaining*, serta penggunaan *dictionary* bawaan Python dapat diamati secara mandiri.
 
 ### 6.1. Contoh Hash Function dan Pencarian Dasar $O(1)$
 
@@ -173,7 +173,7 @@ print("Angka 8 ditemukan di kotak:", cari_data(8))
 
 ### 6.3. Contoh Hash Table Bawaan Python (`dictionary`)
 
-Sebagaimana dijelaskan pada materi sumber, pengembang sebenarnya sudah sering menggunakan Hash Table tanpa menyadarinya melalui struktur data `dictionary` di Python. Ilustrasi berikut menunjukkan pencarian cepat berdasarkan kunci (*key*) untuk data kontak dan harga produk.
+Dalam praktiknya, pengembang sebenarnya sudah sering menggunakan Hash Table tanpa menyadarinya melalui struktur data `dictionary` di Python. Ilustrasi berikut menunjukkan pencarian cepat berdasarkan kunci (*key*) untuk data kontak dan harga produk.
 
 ```python
 # Contoh 1: Mencari nomor telepon berdasarkan nama

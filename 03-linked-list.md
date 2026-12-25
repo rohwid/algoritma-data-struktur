@@ -1,6 +1,6 @@
 # 3. Linked List
 
-Pada pembahasan sebelumnya mengenai *array*, diketahui bahwa menyelipkan data di bagian paling depan merupakan operasi yang berat karena seluruh data di belakangnya harus digeser satu per satu. Materi pembelajaran *03_linked_list.mp4* memperkenalkan **Linked List** sebagai struktur data alternatif yang mampu menyisipkan data di bagian depan dengan jumlah tahapan yang tetap, bahkan ketika jumlah datanya sudah mencapai satu juta sekalipun. Namun, keunggulan ini tidak datang secara cuma-cuma karena ada kompromi performa dan memori yang harus dibayar. Dokumen ini menguraikan konsep dasar Linked List, cara kerja setiap operasinya beserta kompleksitas Big-O, perbandingannya dengan *array*, serta ilustrasi implementasi programnya dalam bahasa Python yang dipisahkan per jenis operasi.
+Pada pembahasan sebelumnya mengenai *array*, diketahui bahwa menyelipkan data di bagian paling depan merupakan operasi yang berat karena seluruh data di belakangnya harus digeser satu per satu. **Linked List** hadir sebagai struktur data alternatif yang mampu menyisipkan data di bagian depan dengan jumlah tahapan yang tetap, bahkan ketika jumlah datanya sudah mencapai satu juta sekalipun. Namun, keunggulan ini tidak datang secara cuma-cuma karena ada kompromi performa dan memori yang harus dibayar. Dokumen ini menguraikan konsep dasar Linked List, cara kerja setiap operasinya beserta kompleksitas Big-O, perbandingannya dengan *array*, serta ilustrasi implementasi programnya dalam bahasa Python yang dipisahkan per jenis operasi.
 
 ---
 
@@ -10,7 +10,7 @@ Berbeda dengan *array* yang mewajibkan seluruh datanya disimpan secara berjejer 
 
 ### 1.1. Analogi Rumah Tersebar dan Komponen Utama
 
-Untuk menggambarkan cara kerja penyimpanan yang tidak berjejer tersebut, materi sumber menggunakan analogi sekumpulan teman yang rumahnya tersebar di seluruh kota. Dalam skenario ini, kita tidak memegang daftar alamat semua teman sekaligus, melainkan hanya memegang alamat **Andi**. Selanjutnya, Andi yang memegang alamat **Budi**, Budi memegang alamat **Citra**, dan rantai alamat ini berlanjut seterusnya hingga orang paling terakhir yang tidak lagi memegang alamat selanjutnya.
+Untuk menggambarkan cara kerja penyimpanan yang tidak berjejer tersebut, kita dapat menggunakan analogi sekumpulan teman yang rumahnya tersebar di seluruh kota. Dalam skenario ini, kita tidak memegang daftar alamat semua teman sekaligus, melainkan hanya memegang alamat **Andi**. Selanjutnya, Andi yang memegang alamat **Budi**, Budi memegang alamat **Citra**, dan rantai alamat ini berlanjut seterusnya hingga orang paling terakhir yang tidak lagi memegang alamat selanjutnya.
 
 Dari analogi tersebut, terdapat tiga istilah fundamental yang membentuk struktur Linked List:
 
@@ -56,13 +56,13 @@ Meskipun proses penyambungan *pointer* tersebut singkat, terdapat satu hal penti
 
 ## 3. Harga yang Harus Dibayar dan Perbandingan dengan Array
 
-Meskipun mampu menyisipkan data di depan secara instan, materi sumber menegaskan bahwa ada tiga keterbatasan utama (atau "harga yang harus dibayar") ketika memilih Linked List dibandingkan *array*:
+Meskipun mampu menyisipkan data di depan secara instan, terdapat tiga keterbatasan utama (atau "harga yang harus dibayar") ketika memilih Linked List dibandingkan *array*:
 
 * **Akses urutan lebih lambat**: Mengambil data berdasarkan urutan di Linked List membutuhkan kompleksitas $O(n)$, sangat kontras dengan *array* yang mampu mengambil data lewat indeks dalam $O(1)$.
 * **Kebutuhan memori lebih besar**: Setiap *node* tidak hanya menyimpan nilai datanya, tetapi juga harus menyimpan alamat tambahan (*pointer*), sehingga konsumsi memorinya lebih besar.
 * **Pembacaan memori kurang optimal di praktik nyata**: Karena lokasi data pada Linked List tersebar dan tidak berjejer, dalam praktiknya *array* sering kali terasa lebih cepat sebab data yang letaknya berdekatan lebih mudah dibaca oleh komputer.
 
-Oleh sebab itu, materi sumber membandingkan kedua struktur data ini pada empat jenis operasi dasar guna membantu menentukan pilihan yang tepat sesuai kebutuhan aplikasi.
+Oleh sebab itu, tabel berikut membandingkan kedua struktur data ini pada empat jenis operasi dasar guna membantu menentukan pilihan yang tepat sesuai kebutuhan aplikasi.
 
 | Operasi | Array / Dynamic Array | Linked List | Catatan Penting |
 | :--- | :--- | :--- | :--- |
@@ -123,7 +123,7 @@ graph LR
 
 ## 5. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Kode program Python berikut disusun sebagai ilustrasi untuk mempraktikkan struktur dan setiap operasi Linked List yang dibahas pada materi sumber. Setiap contoh dipisahkan berdasarkan jenis operasinya agar mekanisme manipulasi *node*, *pointer*, dan *head* dapat diamati secara mandiri.
+Kode program Python berikut disusun sebagai ilustrasi untuk mempraktikkan struktur dan setiap operasi Linked List yang telah dibahas. Setiap contoh dipisahkan berdasarkan jenis operasinya agar mekanisme manipulasi *node*, *pointer*, dan *head* dapat diamati secara mandiri.
 
 ### 5.1. Struktur Dasar Node dan Linked List
 

@@ -1,6 +1,6 @@
 # 2. Array vs Dynamic Array
 
-Meskipun *array* merupakan salah satu struktur data yang paling sering digunakan dalam pemrograman, terdapat perilaku performa yang tampak kontradiktif: mengambil data dari jutaan elemen dapat berlangsung sangat cepat, tetapi menyisipkan satu data saja di bagian paling depan bisa membuat program terasa sangat lambat. Perbedaan drastis ini bukanlah kebetulan, melainkan konsekuensi langsung dari cara *array* disimpan di dalam memori komputer. Dokumen ini menguraikan cara kerja *array* biasa dan *dynamic array* berdasarkan materi pembelajaran *02_array_vs_dynamic_array.mp4*, menganalisis kompleksitas Big-O untuk setiap operasinya, serta menyajikan ilustrasi implementasi terpisah dalam bahasa pemrograman Python.
+Meskipun *array* merupakan salah satu struktur data yang paling sering digunakan dalam pemrograman, terdapat perilaku performa yang tampak kontradiktif: mengambil data dari jutaan elemen dapat berlangsung sangat cepat, tetapi menyisipkan satu data saja di bagian paling depan bisa membuat program terasa sangat lambat. Perbedaan drastis ini bukanlah kebetulan, melainkan konsekuensi langsung dari cara *array* disimpan di dalam memori komputer. Dokumen ini menguraikan cara kerja *array* biasa dan *dynamic array*, menganalisis kompleksitas Big-O untuk setiap operasinya, serta menyajikan ilustrasi implementasi terpisah dalam bahasa pemrograman Python.
 
 ---
 
@@ -8,7 +8,7 @@ Meskipun *array* merupakan salah satu struktur data yang paling sering digunakan
 
 Secara mendasar, **array** adalah sekumpulan data yang disimpan secara **berjejer dan berurutan** di dalam memori komputer. Setiap data di dalam *array* memiliki nomor urut yang disebut **indeks**, dan penomoran indeks tersebut selalu dimulai dari angka **`0`**, bukan `1`. Sebagai gambaran, apabila terdapat lima buah data di dalam sebuah *array*, indeksnya dimulai dari `0` hingga `4`.
 
-Untuk memahami mengapa struktur penyimpanan ini sangat cepat saat membaca data, materi sumber menggunakan analogi **deretan kamar kos** yang nomornya berurutan dan seluruh kamarnya memiliki ukuran yang sama. Isi di dalam masing-masing kamar merepresentasikan data yang disimpan. Karena letak kamar berurutan dan ukurannya seragam, komputer tidak perlu memeriksa kamar satu per satu dari awal untuk menemukan sebuah data.
+Untuk memahami mengapa struktur penyimpanan ini sangat cepat saat membaca data, kita dapat menggunakan analogi **deretan kamar kos** yang nomornya berurutan dan seluruh kamarnya memiliki ukuran yang sama. Isi di dalam masing-masing kamar merepresentasikan data yang disimpan. Karena letak kamar berurutan dan ukurannya seragam, komputer tidak perlu memeriksa kamar satu per satu dari awal untuk menemukan sebuah data.
 
 > **Inti Konsep:** Karena elemen *array* disimpan berurutan dengan ukuran yang sama, komputer cukup **menghitung langsung** posisi data yang dituju berdasarkan indeksnya.
 
@@ -44,7 +44,7 @@ Hal yang sama persis berlaku untuk operasi **menghapus data di bagian depan atau
 
 ## 4. Rangkuman Perbandingan Kompleksitas Operasi
 
-Setiap operasi pada *array* dan *dynamic array* memiliki karakteristik jumlah tahapan yang berbeda bergantung pada posisi data yang diakses atau dimodifikasi. Tabel berikut merangkum kompleksitas Big-O dari operasi-operasi utama yang dibahas dalam materi sumber.
+Setiap operasi pada *array* dan *dynamic array* memiliki karakteristik jumlah tahapan yang berbeda bergantung pada posisi data yang diakses atau dimodifikasi. Tabel berikut merangkum kompleksitas Big-O dari operasi-operasi utama pada *array* dan *dynamic array*.
 
 | Operasi pada Array / Dynamic Array | Kompleksitas Big-O | Penjelasan Mekanisme |
 | :--- | :--- | :--- |
@@ -90,7 +90,7 @@ graph TD
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Sebagaimana disebutkan dalam materi sumber, struktur **`list`** pada Python merupakan implementasi dari *dynamic array*. Kode-kode di bawah ini merupakan **ilustrasi terpisah** untuk mempraktikkan setiap jenis operasi dan melihat bagaimana perilaku masing-masing kompleksitas diterapkan dalam bahasa pemrograman Python.
+Struktur **`list`** pada Python merupakan implementasi dari *dynamic array*. Kode-kode di bawah ini merupakan **ilustrasi terpisah** untuk mempraktikkan setiap jenis operasi dan melihat bagaimana perilaku masing-masing kompleksitas diterapkan dalam bahasa pemrograman Python.
 
 ### 6.1. Mengambil Data lewat Indeks ($O(1)$)
 

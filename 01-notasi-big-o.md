@@ -1,6 +1,6 @@
 # 1. Notasi Big-O
 
-Sebuah aplikasi sering kali berjalan sangat lancar ketika masih menangani sedikit data, tetapi tiba-tiba melambat drastis saat volume data membengkak, padahal tidak ada satu baris kode pun yang diubah. Fenomena ini terjadi karena cara kode memproses data memiliki pola pertumbuhan tahapan yang berbeda-beda. Dokumen ini menguraikan konsep **Notasi Big-O** sebagai alat analisis efisiensi algoritma berdasarkan materi pembelajaran *01_big-o.mp4*, mulai dari prinsip dasarnya, empat jenis kompleksitas yang paling sering ditemui, perbandingan skalanya pada jutaan data, hingga contoh implementasi terpisah dalam bahasa pemrograman Python.
+Sebuah aplikasi sering kali berjalan sangat lancar ketika masih menangani sedikit data, tetapi tiba-tiba melambat drastis saat volume data membengkak, padahal tidak ada satu baris kode pun yang diubah. Fenomena ini terjadi karena cara kode memproses data memiliki pola pertumbuhan tahapan yang berbeda-beda. Dokumen ini menguraikan konsep **Notasi Big-O** sebagai alat analisis efisiensi algoritma, mulai dari prinsip dasarnya, empat jenis kompleksitas yang paling sering ditemui, perbandingan skalanya pada jutaan data, hingga contoh implementasi terpisah dalam bahasa pemrograman Python.
 
 ---
 
@@ -18,7 +18,7 @@ Pemahaman mengenai cara menghitung tahapan ini menjadi fondasi sebelum kita memb
 
 ## 2. Empat Kompleksitas Big-O Utama dan Cara Kerjanya
 
-Meskipun terdapat banyak jenis notasi Big-O, materi sumber menekankan empat kategori utama yang paling sering dijumpai dalam pengembangan perangkat lunak maupun wawancara teknis, yaitu $O(1)$, $O(\log n)$, $O(n)$, dan $O(n^2)$. Keempatnya memiliki karakteristik pertumbuhan tahapan yang sangat kontras ketika jumlah data meningkat.
+Meskipun terdapat banyak jenis notasi Big-O, pembahasan ini menekankan empat kategori utama yang paling sering dijumpai dalam pengembangan perangkat lunak maupun wawancara teknis, yaitu $O(1)$, $O(\log n)$, $O(n)$, dan $O(n^2)$. Keempatnya memiliki karakteristik pertumbuhan tahapan yang sangat kontras ketika jumlah data meningkat.
 
 ### 2.1. $O(1)$: Kompleksitas Konstan
 
@@ -58,7 +58,7 @@ Perbedaan sifat pertumbuhan keempat kompleksitas di atas akan terlihat jauh lebi
 
 ## 3. Dampak Pertumbuhan Data: Perbandingan Satu Juta Data
 
-Untuk melihat seberapa jauh kesenjangan performa antar algoritma, materi sumber membandingkan estimasi jumlah langkah yang diperlukan ketika jumlah data mencapai **$N = 1.000.000$** (satu juta data). Perbandingan ini memperlihatkan mengapa pemilihan algoritma yang tepat sangat menentukan apakah sebuah sistem tetap responsif atau justru lumpuh saat data membesar.
+Untuk melihat seberapa jauh kesenjangan performa antar algoritma, kita dapat membandingkan estimasi jumlah langkah yang diperlukan ketika jumlah data mencapai **$N = 1.000.000$** (satu juta data). Perbandingan ini memperlihatkan mengapa pemilihan algoritma yang tepat sangat menentukan apakah sebuah sistem tetap responsif atau justru lumpuh saat data membesar.
 
 | Jenis Big-O | Nama Kompleksitas | Sifat Pertumbuhan | Estimasi Langkah ($N = 1.000.000$) |
 | :--- | :--- | :--- | :--- |
@@ -116,7 +116,7 @@ graph TD
 
 ## 5. Ilustrasi Implementasi Program dalam Bahasa Python
 
-Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan keempat konsep Big-O yang dibahas pada materi sumber. Setiap contoh dipisahkan berdasarkan jenis kompleksitasnya agar pola kerja masing-masing algoritma dapat diamati secara jelas.
+Bagian ini menyajikan contoh program ilustratif dalam bahasa pemrograman Python untuk mempraktikkan keempat konsep Big-O yang telah dibahas. Setiap contoh dipisahkan berdasarkan jenis kompleksitasnya agar pola kerja masing-masing algoritma dapat diamati secara jelas.
 
 ### 5.1. Contoh $O(1)$: Konstan
 
@@ -224,7 +224,7 @@ Dengan mengenali pola implementasi masing-masing kompleksitas di atas, pengemban
 
 ## 6. Penerapan Praktis dalam Pengembangan Kode dan Wawancara Teknis
 
-Pemahaman mengenai Notasi Big-O tidak hanya berhenti pada teori, melainkan menjadi kebiasaan berpikir yang krusial saat membangun perangkat lunak. Materi sumber menekankan dua poin praktis utama yang perlu diterapkan oleh setiap pemelajar algoritma:
+Pemahaman mengenai Notasi Big-O tidak hanya berhenti pada teori, melainkan menjadi kebiasaan berpikir yang krusial saat membangun perangkat lunak. Terdapat dua poin praktis utama yang perlu diterapkan oleh setiap pemelajar algoritma:
 
 * **Evaluasi Skalabilitas Sebelum Menulis Kode**: Biasakan untuk selalu bertanya kepada diri sendiri sebelum menulis kode, apakah logika yang dirancang akan tetap aman apabila suatu saat jumlah datanya sudah mencapai jutaan. Kebiasaan ini membantu mencegah munculnya kode berpola $O(n^2)$ yang tampak berjalan lancar saat datanya masih sedikit, tetapi melambat drastis ketika datanya membengkak.
 * **Kesiapan Menghadapi Wawancara Kerja (*Interview*)**: Penguasaan konsep Big-O hampir pasti menjadi topik yang ditanyakan dalam proses wawancara kerja, terutama pada sesi *live coding* ketika kandidat diminta menganalisis efisiensi solusi yang mereka tulis.

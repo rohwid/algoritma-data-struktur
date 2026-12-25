@@ -1,6 +1,6 @@
 # 10. Tree dan Binary Search Tree
 
-Pada pembahasan sebelumnya, Hash Table terbukti sangat cepat untuk mencari data, namun tidak mampu menjaga data dalam keadaan berurutan. Di sisi lain, Binary Search dapat mencari data dengan sangat cepat pada *array* yang terurut, tetapi penambahan data baru ke dalam *array* tersebut memaksa terjadinya proses pergeseran elemen yang lambat. Untuk menjawab kebutuhan akan struktur data yang mampu menjaga data tetap terurut, mudah dicari, sekaligus mudah ditambah tanpa harus menggeser elemen, digunakanlah struktur data bercabang bernama **Binary Search Tree (BST)**. Dokumen ini menguraikan konsep dasar **Tree** dan **Binary Search Tree** berdasarkan materi pembelajaran *10_tree_and_binary_search_tree.mp4*, mencakup istilah fundamental, mekanisme penyusunan serta pencarian data, analisis kompleksitas Big-O beserta pengaruh keseimbangan pohon, perbandingan dengan struktur data lain, simulasi visual menggunakan diagram Mermaid, hingga ilustrasi implementasi program secara terpisah dalam bahasa Python.
+Pada pembahasan sebelumnya, Hash Table terbukti sangat cepat untuk mencari data, namun tidak mampu menjaga data dalam keadaan berurutan. Di sisi lain, Binary Search dapat mencari data dengan sangat cepat pada *array* yang terurut, tetapi penambahan data baru ke dalam *array* tersebut memaksa terjadinya proses pergeseran elemen yang lambat. Untuk menjawab kebutuhan akan struktur data yang mampu menjaga data tetap terurut, mudah dicari, sekaligus mudah ditambah tanpa harus menggeser elemen, digunakanlah struktur data bercabang bernama **Binary Search Tree (BST)**. Dokumen ini menguraikan konsep dasar **Tree** dan **Binary Search Tree**, mencakup istilah fundamental, mekanisme penyusunan serta pencarian data, analisis kompleksitas Big-O beserta pengaruh keseimbangan pohon, perbandingan dengan struktur data lain, simulasi visual menggunakan diagram Mermaid, hingga ilustrasi implementasi program secara terpisah dalam bahasa Python.
 
 ---
 
@@ -28,7 +28,7 @@ Ketika sebuah Binary Tree diberikan aturan penempatan nilai yang ketat, struktur
 
 ### 2.1. Menyusun Pohon tanpa Menggeser Data
 
-Untuk melihat bagaimana BST menjaga keterurutan tanpa perlu menggeser elemen seperti pada *array*, materi sumber mencontohkan penyusunan pohon menggunakan deretan angka `5, 2, 4, 1, 3` secara bertahap:
+Untuk melihat bagaimana BST menjaga keterurutan tanpa perlu menggeser elemen seperti pada *array*, kita dapat melihat contoh penyusunan pohon menggunakan deretan angka `5, 2, 4, 1, 3` secara bertahap:
 
 1. **Angka `5`**: Menjadi *root* (titik paling atas) karena merupakan data pertama yang masuk.
 2. **Angka `2`**: Dibandingkan dengan `5`. Karena `2` lebih kecil dari `5`, angka ini ditempatkan di sisi **kiri** `5`.
@@ -73,7 +73,7 @@ Ketika data yang masuk sudah dalam keadaan terurut seperti `1, 2, 3, 4, 5`, seti
 
 ## 4. Perbandingan Array Terurut, Hash Table, dan Binary Search Tree
 
-Pemilihan struktur data antara *Array* yang terurut, Hash Table, dan Binary Search Tree bergantung pada prioritas operasi yang paling sering dilakukan oleh aplikasi. Tabel berikut merangkum perbedaan karakter ketiganya berdasarkan materi sumber:
+Pemilihan struktur data antara *Array* yang terurut, Hash Table, dan Binary Search Tree bergantung pada prioritas operasi yang paling sering dilakukan oleh aplikasi. Tabel berikut merangkum perbedaan karakter ketiganya:
 
 | Struktur Data | Keterurutan Data | Kemudahan Pencarian | Kemudahan Menambah Data | Catatan Penting |
 | :--- | :--- | :--- | :--- | :--- |
@@ -168,7 +168,7 @@ graph TD
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-*(Catatan: Kode program Python di bawah ini merupakan ilustrasi implementasi untuk mempraktikkan konsep Tree dan Binary Search Tree dari materi sumber, yang dipisahkan berdasarkan jenis operasi dan skenario.)*
+*(Catatan: Kode program Python di bawah ini merupakan ilustrasi implementasi untuk mempraktikkan konsep Tree dan Binary Search Tree, yang dipisahkan berdasarkan jenis operasi dan skenario.)*
 
 ### 6.1. Struktur Node, Penyusunan BST, dan Pencarian Data
 
@@ -235,7 +235,7 @@ print("Hasil pembacaan in-order:", baca_in_order(root))
 
 ### 6.3. Perbandingan Tinggi Pohon Seimbang vs. Pohon Miring
 
-Ilustrasi berikut membandingkan jumlah level (tinggi pohon) dari tiga urutan masukan pada materi sumber: `[3, 2, 4, 1, 5]` (seimbang), `[5, 2, 4, 1, 3]`, dan `[1, 2, 3, 4, 5]` (miring seperti *Linked List*).
+Ilustrasi berikut membandingkan jumlah level (tinggi pohon) dari tiga urutan masukan: `[3, 2, 4, 1, 5]` (seimbang), `[5, 2, 4, 1, 3]`, dan `[1, 2, 3, 4, 5]` (miring seperti *Linked List*).
 
 ```python
 def hitung_level(akar):

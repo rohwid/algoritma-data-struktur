@@ -1,6 +1,6 @@
 # 5. Queue dan Deque
 
-Jika struktur data Stack bekerja dengan prinsip elemen yang terakhir masuk akan keluar paling awal, kondisi di dunia nyata sering kali menuntut aturan yang justru sebaliknya. Dalam sistem antrian, seperti di kasir atau loket layanan, orang yang datang lebih awal harus dilayani terlebih dahulu tanpa boleh ada yang menyerobot. Dokumen ini menguraikan konsep **Queue** dan varian serbagunanya, yaitu **Deque** (*Double-Ended Queue*), berdasarkan materi pembelajaran *05_queue_and_deque.mp4*, mencakup prinsip kerja, operasi dasar, efisiensi Big-O beserta pilihan implementasinya, penerapan nyata, hingga contoh program terpisah dalam bahasa Python.
+Jika struktur data Stack bekerja dengan prinsip elemen yang terakhir masuk akan keluar paling awal, kondisi di dunia nyata sering kali menuntut aturan yang justru sebaliknya. Dalam sistem antrian, seperti di kasir atau loket layanan, orang yang datang lebih awal harus dilayani terlebih dahulu tanpa boleh ada yang menyerobot. Dokumen ini menguraikan konsep **Queue** dan varian serbagunanya, yaitu **Deque** (*Double-Ended Queue*), mencakup prinsip kerja, operasi dasar, efisiensi Big-O beserta pilihan implementasinya, penerapan nyata, hingga contoh program terpisah dalam bahasa Python.
 
 ---
 
@@ -60,7 +60,7 @@ Karena kedua ujungnya terbuka untuk operasi pemasukan dan pengeluaran data, Dequ
 
 1. **Push Front**: Memasukkan data baru melalui ujung **depan**.
 2. **Push Back**: Memasukkan data baru melalui ujung **belakang**.
-3. **Pop Front** *(pada materi disebut **Pop**)*: Mengeluarkan data dari ujung **depan**.
+3. **Pop Front** *(sering disebut juga **Pop**)*: Mengeluarkan data dari ujung **depan**.
 4. **Pop Back**: Mengeluarkan data dari ujung **belakang**.
 
 ### 3.2. Fleksibilitas Deque sebagai Stack dan Queue
@@ -117,7 +117,7 @@ graph TD
 
 ## 6. Ilustrasi Implementasi Program dalam Bahasa Python
 
-*(Catatan: Kode program Python di bawah ini merupakan ilustrasi implementasi untuk mempraktikkan konsep Queue dan Deque dari materi sumber, yang dipisahkan berdasarkan jenis struktur data dan operasinya.)*
+*(Catatan: Kode program Python di bawah ini merupakan ilustrasi implementasi untuk mempraktikkan konsep Queue dan Deque, yang dipisahkan berdasarkan jenis struktur data dan operasinya.)*
 
 ### 6.1. Queue: Implementasi Menggunakan Linked List ($O(1)$)
 
