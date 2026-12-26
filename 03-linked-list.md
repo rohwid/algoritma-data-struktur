@@ -213,7 +213,7 @@ ll.tampilkan()
 Implementasi berikut memperlihatkan penghapusan elemen paling depan dengan cara langsung memindahkan `head` ke *node* kedua.
 
 ```python
-def hapus_di_depan(linked_list):
+def hapus_depan(linked_list):
     if linked_list.head is not None:
         linked_list.head = linked_list.head.next  # Head langsung mengarah ke node kedua
 
@@ -230,7 +230,7 @@ andi.next = budi
 print("Sebelum hapus di depan:")
 ll.tampilkan()
 
-hapus_di_depan(ll)
+hapus_depan(ll)
 print("Setelah hapus di depan:")
 ll.tampilkan()
 ```
